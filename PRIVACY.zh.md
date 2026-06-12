@@ -1,6 +1,6 @@
 # Health Bridge 隐私政策
 
-**生效日期：** 2026-05-29
+**生效日期：** 2026-06-12
 
 [English version / 英文版本](./PRIVACY.md)
 
@@ -30,7 +30,7 @@ Health Bridge 由独立开发者 Xiao Zhang（GitHub 用户名 **mlyxz**）开�
 在你明确授予 HealthKit 权限后，Health Bridge 从 iPhone 的 Apple HealthKit 读取以下数据：
 
 - **睡眠**（包括各睡眠阶段）
-- **活动**（步数、消耗能量、运动分钟数、站立小时数）
+- **活动**（步数、消耗能量）
 - **训练**（训练类型、时长、能量消耗）
 - **心率**（HealthKit 原始心率样本、静息心率、心率变异性）
 - **体重**
@@ -134,7 +134,7 @@ Health Bridge 本身只把数据导出到你的 iCloud Drive。它**不会**向�
 
 ## 儿童用户
 
-Health Bridge 不面向 13 岁以下儿童，或你所在地区适用的最低年龄要求（以更高者为准）。基于处理敏感健康数据的特性，app 在 App Store 中评级为 17+；请注意此评级是 Apple 的内容分级，而非年龄验证机制。
+Health Bridge 不面向 13 岁以下儿童，或你所在地区适用的最低年龄要求（以更高者为准）。基于处理敏感健康数据的特性，app 在 App Store 中带有较高的年龄分级；请注意此评级是 Apple 的内容分级，而非年龄验证机制。
 
 ---
 

@@ -1,6 +1,6 @@
 # Privacy Policy for Health Bridge
 
-**Effective Date:** 2026-05-29
+**Effective Date:** 2026-06-12
 
 [简体中文版本 / Chinese version](./PRIVACY.zh.md)
 
@@ -30,7 +30,7 @@ Contact: support@mlyz.me
 With your explicit HealthKit permission, Health Bridge reads the following data from Apple HealthKit on your iPhone:
 
 - **Sleep** (including sleep stages)
-- **Activity** (steps, energy burned, exercise minutes, stand hours)
+- **Activity** (steps and energy burned)
 - **Workouts** (workout type, duration, energy)
 - **Heart rate** (individual heart rate samples, resting heart rate, heart rate variability)
 - **Body weight**
@@ -134,7 +134,7 @@ The developer holds no copies of your data, no backups, and no access. There is 
 
 ## Children
 
-Health Bridge is not directed at children under the age of 13, or the applicable minimum age in your region (whichever is higher). The app is rated 17+ in the App Store given that it processes sensitive health data, but please note that the rating is an Apple content classification and not an age-verification mechanism.
+Health Bridge is not directed at children under the age of 13, or the applicable minimum age in your region (whichever is higher). The app carries an elevated App Store age rating given that it processes sensitive health data, but please note that the rating is an Apple content classification and not an age-verification mechanism.
 
 ---
 
