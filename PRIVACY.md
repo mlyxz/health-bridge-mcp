@@ -134,7 +134,7 @@ The developer holds no copies of your data, no backups, and no access. There is 
 
 ## Children
 
-HealthMirror is not directed at children under the age of 13, or the applicable minimum age in your region (whichever is higher). The app carries an elevated App Store age rating given that it processes sensitive health data, but please note that the rating is an Apple content classification and not an age-verification mechanism.
+HealthMirror is not directed at children under the age of 13, or the applicable minimum age in your region (whichever is higher). Its App Store age rating is set by Apple's content classification system based on the app's content; that rating is a content classification, not an age-verification mechanism.
 
 ---
 
