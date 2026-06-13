@@ -1,8 +1,8 @@
-# Health Bridge · 支持
+# HealthMirror · 支持
 
 [English version / 英文版本](./SUPPORT.md)
 
-Health Bridge 由独立开发者构建和维护。关于 iOS app 或开源 MCP server 的任何疑问、问题或反馈：
+HealthMirror 由独立开发者构建和维护。关于 iOS app 或开源 MCP server 的任何疑问、问题或反馈：
 
 **邮箱：support@mlyz.me**
 
@@ -17,7 +17,7 @@ Health Bridge 由独立开发者构建和维护。关于 iOS app 或开源 MCP s
 ## 其他资源
 
 - [隐私政策](./PRIVACY.zh.md) · [English](./PRIVACY.md)
-- [GitHub 仓库](https://github.com/mlyxz/health-bridge-mcp)——开源 MCP server 所在地
+- [GitHub 仓库](https://github.com/mlyxz/healthmirror-mcp)——开源 MCP server 所在地
 
 ## 维护者
 

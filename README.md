@@ -1,6 +1,6 @@
-# Health Bridge MCP
+# HealthMirror MCP
 
-Local MCP server for exposing your own Apple Health data (exported via the Health Bridge iOS app) to AI tools running on your Mac.
+Local MCP server for exposing your own Apple Health data (exported via the HealthMirror iOS app) to AI tools running on your Mac.
 
 > ⚠️ **Pre-release.** This repository currently contains the project's privacy policy and license. The MCP server source code, setup guide, and full documentation will be added before the iOS app's public release.
 

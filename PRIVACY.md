@@ -1,4 +1,4 @@
-# Privacy Policy for Health Bridge
+# Privacy Policy for HealthMirror
 
 **Effective Date:** 2026-06-12
 
@@ -8,7 +8,7 @@
 
 ## Summary
 
-Health Bridge is a personal-use utility that lets you export your own Apple Health data from your iPhone to your own iCloud Drive — as user-visible files in your own Apple Account — so that local tools running on your own Mac can read it. The developer does not receive, access, or store your HealthKit data on any developer-operated system, and the app has no advertising, no analytics, and no third-party SDKs.
+HealthMirror is a personal-use utility that lets you export your own Apple Health data from your iPhone to your own iCloud Drive — as user-visible files in your own Apple Account — so that local tools running on your own Mac can read it. The developer does not receive, access, or store your HealthKit data on any developer-operated system, and the app has no advertising, no analytics, and no third-party SDKs.
 
 > **Important things to know before you install:**
 > - **Uninstalling the app does NOT delete data already synced to your iCloud Drive.** You must delete those files separately via the Files app if you want them removed.
@@ -19,7 +19,7 @@ Health Bridge is a personal-use utility that lets you export your own Apple Heal
 
 ## Who Develops This App
 
-Health Bridge is developed by Xiao Zhang, an independent developer publishing as **mlyxz** on GitHub. The app is offered free of charge and has no commercial interest in your data.
+HealthMirror is developed by Xiao Zhang, an independent developer publishing as **mlyxz** on GitHub. The app is offered free of charge and has no commercial interest in your data.
 
 Contact: support@mlyz.me
 
@@ -27,7 +27,7 @@ Contact: support@mlyz.me
 
 ## What Data the App Reads
 
-With your explicit HealthKit permission, Health Bridge reads the following data from Apple HealthKit on your iPhone:
+With your explicit HealthKit permission, HealthMirror reads the following data from Apple HealthKit on your iPhone:
 
 - **Sleep** (including sleep stages)
 - **Activity** (steps and energy burned)
@@ -50,12 +50,12 @@ The app **does not write any data back to HealthKit.** It is a read-only consume
 
 ## Where Your Data Goes
 
-Health Bridge performs a **user-directed export** of your HealthKit data into user-visible files inside an iCloud Drive container in **your own Apple Account**. The container is named `iCloud.com.mlyz.HealthBridge`. It is **not** developer-controlled CloudKit storage, and there is no developer-operated server involved.
+HealthMirror performs a **user-directed export** of your HealthKit data into user-visible files inside an iCloud Drive container in **your own Apple Account**. The container is named `iCloud.com.mlyz.HealthBridge` (an internal identifier — container IDs are permanent once created, and this one keeps the app's original development name, "Health Bridge"). It is **not** developer-controlled CloudKit storage, and there is no developer-operated server involved.
 
 ```
 iPhone HealthKit
         ↓
-Health Bridge iOS app (your iPhone, in iOS sandbox)
+HealthMirror iOS app (your iPhone, in iOS sandbox)
         ↓
 iCloud Drive container in your own Apple Account
         ↓  (Apple's iCloud sync, between you and Apple)
@@ -84,7 +84,7 @@ You can independently verify this by inspecting outbound network traffic on your
 
 ## About the App Store Privacy Label
 
-Health Bridge declares **"Data Not Collected"** in its App Store privacy nutrition label. Under Apple's definition, "collect" means data that the developer or a third-party partner can access **for normal app use**. The iCloud Drive sync described above is a system service that happens between you and Apple within your own Apple Account — the developer is not a recipient of that data, and the data is not collected within the meaning of the App Store privacy label.
+HealthMirror declares **"Data Not Collected"** in its App Store privacy nutrition label. Under Apple's definition, "collect" means data that the developer or a third-party partner can access **for normal app use**. The iCloud Drive sync described above is a system service that happens between you and Apple within your own Apple Account — the developer is not a recipient of that data, and the data is not collected within the meaning of the App Store privacy label.
 
 This applies to the app's normal operation. A user-initiated support email is a separate, user-controlled communication channel — see "If You Contact Support" below for the disclosure that applies to that channel.
 
@@ -92,24 +92,24 @@ This applies to the app's normal operation. A user-initiated support email is a 
 
 ## Optional Local MCP Server and AI Tools
 
-Health Bridge by itself only exports your data into your iCloud Drive. It does not send any data to AI services.
+HealthMirror by itself only exports your data into your iCloud Drive. It does not send any data to AI services.
 
 You may **separately, and at your own choice**, install a local MCP server on your Mac to read these exported files, and connect that MCP server to a third-party AI tool such as a chat client. If you do:
 
 - The local MCP server runs entirely on **your own Mac**. By design it returns query results rather than raw datasets, but you are still in control of what queries are run.
-- **Any data, query, or response that you cause to be sent to a third-party AI tool is processed by that tool's provider under that provider's own privacy policy** — not under this Privacy Policy. The developer of Health Bridge has no visibility into or control over that third-party processing.
-- You can stop this at any time by uninstalling the local MCP server, disabling the integration in your AI client, or revoking the connection — none of which the developer of Health Bridge is involved in.
+- **Any data, query, or response that you cause to be sent to a third-party AI tool is processed by that tool's provider under that provider's own privacy policy** — not under this Privacy Policy. The developer of HealthMirror has no visibility into or control over that third-party processing.
+- You can stop this at any time by uninstalling the local MCP server, disabling the integration in your AI client, or revoking the connection — none of which the developer of HealthMirror is involved in.
 
-This optional path is something **you set up yourself** on your own Mac. The Health Bridge iOS app itself does not connect to any third-party AI service.
+This optional path is something **you set up yourself** on your own Mac. The HealthMirror iOS app itself does not connect to any third-party AI service.
 
 ---
 
 ## Menstrual Cycle Data
 
-Menstrual cycle is a sensitive HealthKit data category. Health Bridge handles it differently from other health data:
+Menstrual cycle is a sensitive HealthKit data category. HealthMirror handles it differently from other health data:
 
 - **Disabled by default.** On first install, the app does not request HealthKit authorization for menstrual data and does not sync any menstrual data.
-- **Explicit opt-in required.** Unless you both enable the toggle in Settings ("Enable menstrual cycle sync") **and** grant the corresponding HealthKit permission when prompted, Health Bridge will not request, read, or sync menstrual cycle data.
+- **Explicit opt-in required.** Unless you both enable the toggle in Settings ("Enable menstrual cycle sync") **and** grant the corresponding HealthKit permission when prompted, HealthMirror will not request, read, or sync menstrual cycle data.
 - **Reversible.** You can turn it off at any time in Settings. After being turned off, no new menstrual data will sync.
 - **Previously synced data is preserved.** When you turn off the toggle, files already in your iCloud Drive remain there until you delete them via the Files app — this is intentional so that turning the feature off does not destroy data you may want to keep. **If you want those files gone, you must delete them via the Files app.**
 
@@ -119,8 +119,8 @@ Menstrual cycle is a sensitive HealthKit data category. Health Bridge handles it
 
 You have full control at all times. You can:
 
-- **Revoke HealthKit access:** iPhone Settings → Privacy & Security → Health → Health Bridge → toggle off any category. This stops future reads; samples already written to your iCloud Drive are not retroactively removed.
-- **Delete synced data files:** Files app → iCloud Drive → Health Bridge folder → delete files (or delete the entire folder).
+- **Revoke HealthKit access:** iPhone Settings → Privacy & Security → Health → HealthMirror → toggle off any category. This stops future reads; samples already written to your iCloud Drive are not retroactively removed.
+- **Delete synced data files:** Files app → iCloud Drive → HealthMirror folder → delete files (or delete the entire folder).
 - **Uninstall the app:** removes the app and its local state on your iPhone. Files in your iCloud Drive remain until you delete them — this is intentional, so uninstalling does not destroy your historical data.
 - **Disable menstrual cycle sync:** app Settings → toggle off.
 
@@ -134,17 +134,17 @@ The developer holds no copies of your data, no backups, and no access. There is 
 
 ## Children
 
-Health Bridge is not directed at children under the age of 13, or the applicable minimum age in your region (whichever is higher). The app carries an elevated App Store age rating given that it processes sensitive health data, but please note that the rating is an Apple content classification and not an age-verification mechanism.
+HealthMirror is not directed at children under the age of 13, or the applicable minimum age in your region (whichever is higher). The app carries an elevated App Store age rating given that it processes sensitive health data, but please note that the rating is an Apple content classification and not an age-verification mechanism.
 
 ---
 
 ## Apple's Role and iCloud Encryption
 
-The iCloud Drive container used by Health Bridge lives in your own Apple Account. Apple's handling of iCloud data — including transport, storage, replication, and the strength of encryption at rest — is governed by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/) and Apple's iCloud settings on your devices, not by this Privacy Policy.
+The iCloud Drive container used by HealthMirror lives in your own Apple Account. Apple's handling of iCloud data — including transport, storage, replication, and the strength of encryption at rest — is governed by [Apple's Privacy Policy](https://www.apple.com/legal/privacy/) and Apple's iCloud settings on your devices, not by this Privacy Policy.
 
-In particular, whether your iCloud Drive contents are end-to-end encrypted depends on **your own iCloud settings**, including whether you have enabled Apple's [Advanced Data Protection for iCloud](https://support.apple.com/en-us/HT212520). Health Bridge cannot turn this on or off for you.
+In particular, whether your iCloud Drive contents are end-to-end encrypted depends on **your own iCloud settings**, including whether you have enabled Apple's [Advanced Data Protection for iCloud](https://support.apple.com/en-us/HT212520). HealthMirror cannot turn this on or off for you.
 
-The Health Bridge developer has no visibility into your Apple Account or your iCloud contents.
+The HealthMirror developer has no visibility into your Apple Account or your iCloud contents.
 
 ---
 

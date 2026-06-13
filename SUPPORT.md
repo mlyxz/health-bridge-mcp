@@ -1,8 +1,8 @@
-# Health Bridge — Support
+# HealthMirror — Support
 
 [简体中文版本 / Chinese version](./SUPPORT.zh.md)
 
-Health Bridge is built and maintained by an independent developer. For questions, problems, or feedback about the iOS app or the open-source MCP server:
+HealthMirror is built and maintained by an independent developer. For questions, problems, or feedback about the iOS app or the open-source MCP server:
 
 **Email: support@mlyz.me**
 
@@ -17,7 +17,7 @@ When reporting a problem, it helps to include:
 ## Other resources
 
 - [Privacy Policy](./PRIVACY.md) · [简体中文](./PRIVACY.zh.md)
-- [GitHub repository](https://github.com/mlyxz/health-bridge-mcp) — home of the open-source MCP server
+- [GitHub repository](https://github.com/mlyxz/healthmirror-mcp) — home of the open-source MCP server
 
 ## Maintainer
 
