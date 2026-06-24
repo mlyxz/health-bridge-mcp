@@ -1,5 +1,7 @@
 # HealthMirror MCP
 
+**English** · [简体中文](./README.zh.md)
+
 A local [MCP](https://modelcontextprotocol.io) server that exposes your own Apple
 Health data — exported to iCloud Drive by the **HealthMirror** iOS app — to AI
 tools running on your Mac (e.g. Claude).
@@ -104,10 +106,10 @@ over stdio.
 | `get_daily_summary` | One-shot daily summary: recovery score, cycle phase, today's activity, last night's sleep. |
 
 By default queries are limited to the last 30 days; pass `allow_historical=true` for
-older data. Every tool call is appended as a metadata-only line to
+older data. Every tool call is appended as a line to
 `~/Library/Application Support/HealthBridge/audit.log`, so you can see what the AI
-queried (`tail -f` it). The audit log records tool name, params, and result counts —
-never the actual values.
+queried (`tail -f` it). See [Security model](#security-model) for exactly what that
+log records.
 
 ## Security model
 
