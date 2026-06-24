@@ -1,0 +1,23 @@
+[project]
+# Distribution & module name intentionally keep the original development
+# codename "health_bridge": the iCloud container ID and the import path were
+# frozen early to protect a long-running data pipeline, so they differ from the
+# product/repo name "HealthMirror". See the README section "Why two names?".
+name = "health-bridge-mcp"
+version = "0.1.0"
+description = "Local MCP server exposing Apple Health data (from the HealthMirror iOS app) to AI tools on your Mac"
+authors = [
+    { name = "mlyxz", email = "16344437+mlyxz@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.27.1",
+    "pydantic>=2.6.0",
+]
+
+[project.scripts]
+health-bridge-mcp = "health_bridge_mcp.server:main"
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"

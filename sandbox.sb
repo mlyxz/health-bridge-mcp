@@ -1,0 +1,59 @@
+;; sandbox-exec profile for the HealthMirror MCP server.
+;;
+;; Hardening rationale:
+;;   - Restricting file-read to a subpath breaks the macOS dynamic loader
+;;     (SIGABRT), and a read-only leak is low value here: the process can only
+;;     read files the user can already read (the iCloud container is
+;;     user-readable anyway).
+;;   - The real risks are exfiltrating data (network) and corrupting other
+;;     files (write).
+;;
+;; So this profile:
+;;   - read:    allowed globally (necessary; little benefit to restricting)
+;;   - write:   strict allow-list (HealthMirror data dir + Python cache/tmp)
+;;   - network: fully denied (the key control against data exfiltration)
+;;
+;; Paths are parameterized on HOME and PROJECT. Launch via run-sandboxed.sh,
+;; which passes  -D HOME="$HOME" -D PROJECT="<repo dir>"  so this profile
+;; resolves to the current user's machine without editing absolute paths.
+;;
+;; sandbox-exec is marked deprecated in Apple's docs but remains functional.
+
+(version 1)
+
+;; default deny everything
+(deny default)
+
+;; ----- key control: no network -----
+(deny network*)
+
+;; ----- process / IPC -----
+(allow process*)
+(allow sysctl-read)
+(allow mach-lookup)
+(allow ipc-posix-shm)
+
+;; ----- file read: allowed globally (see header) -----
+(allow file-read*)
+
+;; ----- file write: strict allow-list -----
+
+;; Mac app-local: summary cache + audit.log + Python cache
+(allow file-write*
+  (subpath (string-append (param "HOME") "/Library/Application Support/HealthBridge")))
+
+;; Python runtime temp (/tmp, /private/var/folders/.../T/)
+(allow file-write*
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders"))
+
+;; the project's own clone: venv + source dir (Python writes its bytecode
+;; cache into src/health_bridge_mcp/__pycache__ at import time)
+(allow file-write*
+  (subpath (string-append (param "PROJECT") "/.venv"))
+  (subpath (string-append (param "PROJECT") "/src")))
+
+;; uv cache
+(allow file-write*
+  (subpath (string-append (param "HOME") "/Library/Caches/uv"))
+  (subpath (string-append (param "HOME") "/.cache/uv")))

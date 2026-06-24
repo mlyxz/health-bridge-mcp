@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local runtime artifacts — never commit (may contain personal data)
+*.log
+audit.log
+summary/
+
+# macOS
+.DS_Store
