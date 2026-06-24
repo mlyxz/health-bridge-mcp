@@ -6,6 +6,7 @@
 
 HealthMirror app 会把健康数据写成 JSONL 放进 iCloud 容器；这个 server 就读这些文件，回答结构化的查询——睡眠、心率类指标、运动、每日恢复摘要。整个过程数据不出本机：server 只在本地跑、不联网，只把查询结果交给你接上的那个 MCP 客户端。
 
+- **iOS app：** [App Store 上的 HealthMirror: Auto Sync](https://apps.apple.com/app/id6779814305)
 - **隐私政策：** [English](./PRIVACY.md) · [简体中文](./PRIVACY.zh.md)
 - **使用支持：** [English](./SUPPORT.md) · [简体中文](./SUPPORT.zh.md)
 
@@ -26,7 +27,7 @@ server 对你的数据只读，也不会主动联网（由 sandbox 配置兜底�
 ## 开始之前
 
 - 一台 macOS（Apple 芯片或 Intel 都行）。
-- iPhone 上装好 **HealthMirror** app 并开了 iCloud 同步——这样健康数据才会同步到这台 Mac，没有 app 就没有数据可读。
+- iPhone 上装好 [**HealthMirror**](https://apps.apple.com/app/id6779814305) app 并开了 iCloud 同步——这样健康数据才会同步到这台 Mac，没有 app 就没有数据可读。
 - [uv](https://docs.astral.sh/uv/)：`brew install uv`。
 - Python ≥ 3.12（没装的话 uv 会帮你装）。
 

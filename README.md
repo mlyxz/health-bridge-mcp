@@ -11,6 +11,7 @@ structured queries (sleep, heart-rate metrics, workouts, a daily recovery summar
 Your health data never leaves your machine: the server runs locally, has no network
 access, and only returns query results to the MCP client you connect.
 
+- **iOS app:** [HealthMirror: Auto Sync on the App Store](https://apps.apple.com/app/id6779814305)
 - **Privacy Policy:** [English](./PRIVACY.md) · [简体中文](./PRIVACY.zh.md)
 - **Support:** [English](./SUPPORT.md) · [简体中文](./SUPPORT.zh.md)
 
@@ -32,8 +33,9 @@ The server is read-only over your data and makes no outbound network requests
 ## Requirements
 
 - macOS (Apple Silicon or Intel).
-- The **HealthMirror** iOS app installed on your iPhone with iCloud sync enabled,
-  so health data has synced down to this Mac. Without the app there is no data to read.
+- The [**HealthMirror**](https://apps.apple.com/app/id6779814305) iOS app installed on
+  your iPhone with iCloud sync enabled, so health data has synced down to this Mac.
+  Without the app there is no data to read.
 - [uv](https://docs.astral.sh/uv/) — `brew install uv`.
 - Python ≥ 3.12 (uv can install this for you).
 
