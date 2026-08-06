@@ -18,34 +18,119 @@ from .store import JSONLReader
 
 Aggregation = Literal["sum", "mean", "min", "max", "count", "latest"]
 
-# 仅 quantity 类 metric 支持 get_metric。sleep / workout / menstrual 有专用 tool / 不适合通用聚合。
-QUANTITY_METRICS: set[str] = {
+# 非 quantity 类 metric：有专用 tool 或不适合通用聚合，get_metric 一律拒绝。
+NON_QUANTITY_METRICS: frozenset[str] = frozenset({
+    "sleep_analysis",
+    "workout",
+    "menstrual_flow",
+})
+
+# 已知 quantity metric 的"精选表"——只用来提供合适的单位和默认聚合。
+# **不是** allowlist：任何 app 同步下来的 quantity metric 都可查（见 available_metrics()）。
+# 新 metric 只要 app 开始写 raw/<name>/，不改这里也能用，只是没有 unit 回显、
+# 默认聚合退化为 "mean"。
+KNOWN_QUANTITY_METRICS: set[str] = {
     "heart_rate",
     "hrv_sdnn",
     "resting_heart_rate",
     "active_energy",
     "steps",
     "weight",
+    # --- 以下为常见但此前无法查询的 HealthKit quantity 类型 ---
+    "vo2_max",
+    "basal_energy",
+    "respiratory_rate",
+    "oxygen_saturation",
+    "body_fat_percentage",
+    "lean_body_mass",
+    "body_mass_index",
+    "distance_walking_running",
+    "flights_climbed",
+    "apple_exercise_time",
+    "apple_stand_time",
+    "walking_heart_rate_average",
+    "heart_rate_recovery_one_minute",
+    "wrist_temperature",
+    "blood_pressure_systolic",
+    "blood_pressure_diastolic",
 }
+
+# 向后兼容：老代码 import QUANTITY_METRICS。
+QUANTITY_METRICS: set[str] = KNOWN_QUANTITY_METRICS
+
+
+def available_metrics(documents_root) -> list[str]:
+    """磁盘上实际存在的 quantity metric（raw/<name>/ 有内容的）。
+
+    真实可查集合 = 磁盘上有的 - NON_QUANTITY_METRICS。精选表只影响 unit / 默认聚合。
+    """
+    raw = documents_root / "raw"
+    if not raw.is_dir():
+        return []
+    out = []
+    for d in sorted(raw.iterdir()):
+        if not d.is_dir() or d.name.startswith("_"):
+            continue
+        if d.name in NON_QUANTITY_METRICS:
+            continue
+        if any(d.glob("*.jsonl")):
+            out.append(d.name)
+    return out
 
 # per-metric default aggregation（最常见的"问什么"）
 DEFAULT_AGGREGATION: dict[str, Aggregation] = {
-    "heart_rate":           "mean",
-    "hrv_sdnn":             "mean",
-    "resting_heart_rate":   "latest",
-    "active_energy":        "sum",
-    "steps":                "sum",
-    "weight":               "latest",
+    "heart_rate":                     "mean",
+    "hrv_sdnn":                       "mean",
+    "resting_heart_rate":             "latest",
+    "active_energy":                  "sum",
+    "steps":                          "sum",
+    "weight":                         "latest",
+    "vo2_max":                        "latest",
+    "basal_energy":                   "sum",
+    "respiratory_rate":               "mean",
+    "oxygen_saturation":              "mean",
+    "body_fat_percentage":            "latest",
+    "lean_body_mass":                 "latest",
+    "body_mass_index":                "latest",
+    "distance_walking_running":       "sum",
+    "flights_climbed":                "sum",
+    "apple_exercise_time":            "sum",
+    "apple_stand_time":               "sum",
+    "walking_heart_rate_average":     "mean",
+    "heart_rate_recovery_one_minute": "mean",
+    "wrist_temperature":              "mean",
+    "blood_pressure_systolic":        "latest",
+    "blood_pressure_diastolic":       "latest",
 }
+
+# 未知 metric 的兜底聚合。mean 对生理量是最不容易误导的选择
+# （对累积量偏保守，但不会像 sum 那样把心率加起来变成天文数字）。
+FALLBACK_AGGREGATION: Aggregation = "mean"
 
 # 每个 metric 的单位（schema-v1.md §4），response 里回显方便 AI 知道是 bpm 还是 kg
 METRIC_UNIT: dict[str, str] = {
-    "heart_rate":           "count/min",
-    "hrv_sdnn":             "ms",
-    "resting_heart_rate":   "count/min",
-    "active_energy":        "kcal",
-    "steps":                "count",
-    "weight":               "kg",
+    "heart_rate":                     "count/min",
+    "hrv_sdnn":                       "ms",
+    "resting_heart_rate":             "count/min",
+    "active_energy":                  "kcal",
+    "steps":                          "count",
+    "weight":                         "kg",
+    "vo2_max":                        "mL/(kg*min)",
+    "basal_energy":                   "kcal",
+    "respiratory_rate":               "count/min",
+    "oxygen_saturation":              "%",
+    "body_fat_percentage":            "%",
+    "lean_body_mass":                 "kg",
+    "body_mass_index":                "count",
+    "distance_walking_running":       "m",
+    "flights_climbed":                "count",
+    "apple_exercise_time":            "min",
+    "apple_stand_time":               "min",
+    "walking_heart_rate_average":     "count/min",
+    "heart_rate_recovery_one_minute": "count/min",
+    "wrist_temperature":              "degC",
+    "blood_pressure_systolic":        "mmHg",
+    "blood_pressure_diastolic":       "mmHg",
 }
 
 
@@ -95,14 +180,15 @@ def get_metric(
         aggregation: 见 Aggregation enum；None → per-metric default
         bucket: "none" 整 range 一个 agg；"day" 按日切分多个 agg
     """
-    if metric not in QUANTITY_METRICS:
+    if metric in NON_QUANTITY_METRICS:
         raise ValueError(
-            f"Metric '{metric}' not supported by get_metric. "
-            f"Use get_sleep / get_workouts for non-quantity metrics. "
-            f"Supported: {sorted(QUANTITY_METRICS)}"
+            f"Metric '{metric}' is not a quantity metric. "
+            f"Use get_sleep for sleep_analysis and get_workouts for workout."
         )
 
-    actual_agg: Aggregation = aggregation or DEFAULT_AGGREGATION[metric]
+    actual_agg: Aggregation = (
+        aggregation or DEFAULT_AGGREGATION.get(metric, FALLBACK_AGGREGATION)
+    )
 
     samples, total, deleted = reader.read_metric(metric, start_dt, end_dt)
 

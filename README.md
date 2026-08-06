@@ -7,7 +7,9 @@ Health data — exported to iCloud Drive by the **HealthMirror** iOS app — to 
 tools running on your Mac (e.g. Claude).
 
 It reads the JSONL files HealthMirror writes into its iCloud container and answers
-structured queries (sleep, heart-rate metrics, workouts, a daily recovery summary).
+structured queries (sleep, quantity metrics, workouts, a daily recovery summary).
+Call `list_metrics` to see which metrics this Mac actually has — the set depends on
+what the iOS app is configured to export.
 Your health data never leaves your machine: the server runs locally, has no network
 access, and only returns query results to the MCP client you connect.
 
