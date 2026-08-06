@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
@@ -59,10 +60,13 @@ KNOWN_QUANTITY_METRICS: set[str] = {
 QUANTITY_METRICS: set[str] = KNOWN_QUANTITY_METRICS
 
 
-def available_metrics(documents_root) -> list[str]:
+def available_metrics(documents_root: Path) -> list[str]:
     """磁盘上实际存在的 quantity metric（raw/<name>/ 有内容的）。
 
     真实可查集合 = 磁盘上有的 - NON_QUANTITY_METRICS。精选表只影响 unit / 默认聚合。
+
+    只列目录、不读文件：raw/ 在 iCloud 上，读文件可能触发 dataless 下载（见 store.py），
+    所以这里保持"纯目录扫描"的成本，unit 之类要读内容才知道的东西留给 get_metric。
     """
     raw = documents_root / "raw"
     if not raw.is_dir():
@@ -175,11 +179,18 @@ def get_metric(
 
     Args:
         reader: JSONLReader（已建 tombstone index）
-        metric: HealthMetric ID（仅支持 quantity 类，见 QUANTITY_METRICS）
+        metric: quantity metric ID；磁盘上有 raw/<metric>/ 即可查（见 available_metrics()）
         start_dt / end_dt: 半开区间 [start, end)
         aggregation: 见 Aggregation enum；None → per-metric default
         bucket: "none" 整 range 一个 agg；"day" 按日切分多个 agg
     """
+    # metric 会被拼进 raw/<metric> 路径。allowlist 撤掉之后这里得自己挡一下路径穿越：
+    # server.py 走 available_metrics() 成员检查天然安全，但本模块也支持被 trusted
+    # Python 程序直接 import 调用（见 server.py 模块 docstring），那条路径没有那层检查。
+    # 只挡 path-ish 的字符，不做 allowlist / 正则白名单——否则又回到"新 metric 要改代码"。
+    if not metric or "/" in metric or "\\" in metric or metric.startswith("."):
+        raise ValueError(f"Invalid metric name {metric!r}.")
+
     if metric in NON_QUANTITY_METRICS:
         raise ValueError(
             f"Metric '{metric}' is not a quantity metric. "
@@ -218,7 +229,8 @@ def get_metric(
     return MetricQueryResult(
         metric=metric,
         aggregation=actual_agg,
-        unit=METRIC_UNIT.get(metric),
+        # 精选表优先（已知 metric 输出保持不变），未收录的再看数据里自带的 unit
+        unit=METRIC_UNIT.get(metric) or _unit_from_samples(qs),
         bucket=bucket,
         query={
             "start_date": start_dt.date().isoformat(),
@@ -241,6 +253,16 @@ def get_metric(
 
 
 # ---------- aggregation helpers ----------
+
+def _unit_from_samples(samples: list[HealthSampleRecord]) -> str | None:
+    """样本自带的 unit（schema §2 每条 record 都有 unit 字段）——精选表没收录的 metric 用它兜底。
+
+    只有所有非空 unit 一致时才返回：不同 source 单位不一致的话，给聚合值贴任何一个都是误导
+    （健康数据上"看起来有单位但是错的"比 null 危险），这种情况老实返回 None。
+    """
+    units = {s.unit for s in samples if s.unit}
+    return units.pop() if len(units) == 1 else None
+
 
 def _aggregate(
     samples: list[HealthSampleRecord],

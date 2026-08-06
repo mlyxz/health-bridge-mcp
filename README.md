@@ -105,7 +105,8 @@ over stdio.
 |---|---|
 | `ping` | Liveness / connection check. |
 | `get_sleep` | Sleep episodes (main sleep + naps), per-stage minutes, coverage. |
-| `get_metric` | A quantity metric (`heart_rate`, `hrv_sdnn`, `resting_heart_rate`, `active_energy`, `steps`, `weight`) with aggregation, optional per-day buckets, and per-source breakdown. |
+| `list_metrics` | Which quantity metrics this Mac actually has, with unit and default aggregation. Call this before `get_metric` instead of guessing. |
+| `get_metric` | A quantity metric (`heart_rate`, `hrv_sdnn`, `steps`, `weight`, `vo2_max`, … — whatever `list_metrics` reports) with aggregation, optional per-day buckets, and per-source breakdown. |
 | `get_workouts` | Workout records with multi-source dedup, plus a per-type summary. |
 | `get_daily_summary` | One-shot daily summary: recovery score, cycle phase, today's activity, last night's sleep. |
 

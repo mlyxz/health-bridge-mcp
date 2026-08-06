@@ -19,6 +19,10 @@ from mcp.server.fastmcp import FastMCP
 from . import config
 from .daily_summary import compute_daily_summary as _compute_daily_summary
 from .metric import (
+    DEFAULT_AGGREGATION,
+    FALLBACK_AGGREGATION,
+    KNOWN_QUANTITY_METRICS,
+    METRIC_UNIT,
     NON_QUANTITY_METRICS,
     Aggregation,
     available_metrics,
@@ -128,7 +132,7 @@ def get_metric(
                 f"Metric '{metric}' is not a quantity metric. "
                 f"Use get_sleep for sleep_analysis and get_workouts for workout."
             )
-        avail = available_metrics(config.ICLOUD_DOCUMENTS_ROOT)
+        avail = available_metrics(_reader.documents_root)
         if metric not in avail:
             raise ValueError(
                 f"Metric '{metric}' has no synced data on this Mac. "
@@ -176,10 +180,11 @@ def list_metrics() -> dict:
 
     Returns {"metrics": [{"metric", "unit", "default_aggregation", "known"}], "count"}.
     `known: false` means the server has no curated unit/default for it - it is
-    still queryable, defaulting to mean aggregation.
+    still queryable, defaulting to mean aggregation, and get_metric will report
+    the unit recorded in the data itself (this listing stays a cheap directory
+    scan and does not open the JSONL files, so `unit` is null for those here).
     """
-    from .metric import DEFAULT_AGGREGATION, FALLBACK_AGGREGATION, KNOWN_QUANTITY_METRICS, METRIC_UNIT
-    avail = available_metrics(config.ICLOUD_DOCUMENTS_ROOT)
+    avail = available_metrics(_reader.documents_root)
     out = [{
         "metric": m,
         "unit": METRIC_UNIT.get(m),
