@@ -18,7 +18,16 @@ from mcp.server.fastmcp import FastMCP
 
 from . import config
 from .daily_summary import compute_daily_summary as _compute_daily_summary
-from .metric import QUANTITY_METRICS, Aggregation, get_metric as _get_metric_impl
+from .metric import (
+    DEFAULT_AGGREGATION,
+    FALLBACK_AGGREGATION,
+    KNOWN_QUANTITY_METRICS,
+    METRIC_UNIT,
+    NON_QUANTITY_METRICS,
+    Aggregation,
+    available_metrics,
+    get_metric as _get_metric_impl,
+)
 from .security import DateRangeError, log_tool_call, validate_date_range
 from .sleep import get_sleep as _get_sleep_impl
 from .store import JSONLReader, TombstoneIndex
@@ -103,8 +112,10 @@ def get_metric(
     """Query a quantity health metric with aggregation.
 
     Args:
-        metric: One of 'heart_rate', 'hrv_sdnn', 'resting_heart_rate',
-            'active_energy', 'steps', 'weight'.
+        metric: Any quantity metric present on disk. Call list_metrics() to see
+            what this Mac actually has. Common ones: 'heart_rate', 'hrv_sdnn',
+            'resting_heart_rate', 'active_energy', 'basal_energy', 'steps',
+            'weight', 'vo2_max', 'respiratory_rate', 'oxygen_saturation'.
         start_date: "YYYY-MM-DD" inclusive
         end_date: "YYYY-MM-DD" inclusive
         aggregation: 'sum' | 'mean' | 'min' | 'max' | 'count' | 'latest'.
@@ -116,11 +127,16 @@ def get_metric(
     try:
         start_dt, end_dt_inclusive = validate_date_range(start_date, end_date, allow_historical)
         end_dt = end_dt_inclusive + timedelta(days=1)
-        if metric not in QUANTITY_METRICS:
+        if metric in NON_QUANTITY_METRICS:
             raise ValueError(
-                f"Metric '{metric}' not supported by get_metric. "
-                f"Use get_sleep / get_workouts for non-quantity metrics. "
-                f"Supported quantity metrics: {sorted(QUANTITY_METRICS)}"
+                f"Metric '{metric}' is not a quantity metric. "
+                f"Use get_sleep for sleep_analysis and get_workouts for workout."
+            )
+        avail = available_metrics(_reader.documents_root)
+        if metric not in avail:
+            raise ValueError(
+                f"Metric '{metric}' has no synced data on this Mac. "
+                f"Available: {avail or '(none - has HealthMirror synced yet?)'}"
             )
         if aggregation is not None and aggregation not in ("sum", "mean", "min", "max", "count", "latest"):
             raise ValueError(f"Invalid aggregation '{aggregation}'.")
@@ -152,6 +168,31 @@ def get_metric(
         },
     )
     return result.model_dump(mode="json")
+
+
+@mcp.tool()
+def list_metrics() -> dict:
+    """List the quantity metrics actually synced to this Mac, with units.
+
+    Use this before get_metric instead of guessing. What is available depends on
+    which metrics the HealthMirror iOS app is configured to export, so it varies
+    per user and can change over time.
+
+    Returns {"metrics": [{"metric", "unit", "default_aggregation", "known"}], "count"}.
+    `known: false` means the server has no curated unit/default for it - it is
+    still queryable, defaulting to mean aggregation, and get_metric will report
+    the unit recorded in the data itself (this listing stays a cheap directory
+    scan and does not open the JSONL files, so `unit` is null for those here).
+    """
+    avail = available_metrics(_reader.documents_root)
+    out = [{
+        "metric": m,
+        "unit": METRIC_UNIT.get(m),
+        "default_aggregation": DEFAULT_AGGREGATION.get(m, FALLBACK_AGGREGATION),
+        "known": m in KNOWN_QUANTITY_METRICS,
+    } for m in avail]
+    log_tool_call(tool="list_metrics", params={}, result_summary={"count": len(out)})
+    return {"metrics": out, "count": len(out)}
 
 
 @mcp.tool()

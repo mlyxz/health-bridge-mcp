@@ -7,7 +7,9 @@ Health data — exported to iCloud Drive by the **HealthMirror** iOS app — to 
 tools running on your Mac (e.g. Claude).
 
 It reads the JSONL files HealthMirror writes into its iCloud container and answers
-structured queries (sleep, heart-rate metrics, workouts, a daily recovery summary).
+structured queries (sleep, quantity metrics, workouts, a daily recovery summary).
+Call `list_metrics` to see which metrics this Mac actually has — the set depends on
+what the iOS app is configured to export.
 Your health data never leaves your machine: the server runs locally, has no network
 access, and only returns query results to the MCP client you connect.
 
@@ -103,7 +105,8 @@ over stdio.
 |---|---|
 | `ping` | Liveness / connection check. |
 | `get_sleep` | Sleep episodes (main sleep + naps), per-stage minutes, coverage. |
-| `get_metric` | A quantity metric (`heart_rate`, `hrv_sdnn`, `resting_heart_rate`, `active_energy`, `steps`, `weight`) with aggregation, optional per-day buckets, and per-source breakdown. |
+| `list_metrics` | Which quantity metrics this Mac actually has, with unit and default aggregation. Call this before `get_metric` instead of guessing. |
+| `get_metric` | A quantity metric (`heart_rate`, `hrv_sdnn`, `steps`, `weight`, `vo2_max`, … — whatever `list_metrics` reports) with aggregation, optional per-day buckets, and per-source breakdown. |
 | `get_workouts` | Workout records with multi-source dedup, plus a per-type summary. |
 | `get_daily_summary` | One-shot daily summary: recovery score, cycle phase, today's activity, last night's sleep. |
 

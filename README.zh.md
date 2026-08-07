@@ -4,7 +4,7 @@
 
 一个跑在本地的 [MCP](https://modelcontextprotocol.io) server，把 **HealthMirror** iOS app 同步到 iCloud 的 Apple Health 数据，开放给你 Mac 上的 AI 工具（比如 Claude）查询。
 
-HealthMirror app 会把健康数据写成 JSONL 放进 iCloud 容器；这个 server 就读这些文件，回答结构化的查询——睡眠、心率类指标、运动、每日恢复摘要。整个过程数据不出本机：server 只在本地跑、不联网，只把查询结果交给你接上的那个 MCP 客户端。
+HealthMirror app 会把健康数据写成 JSONL 放进 iCloud 容器；这个 server 就读这些文件，回答结构化的查询——睡眠、各类数值指标、运动、每日恢复摘要。调 `list_metrics` 可以看这台 Mac 上实际有哪些指标——具体有哪些取决于 iOS app 那边配置导出了什么。整个过程数据不出本机：server 只在本地跑、不联网，只把查询结果交给你接上的那个 MCP 客户端。
 
 - **iOS app：** [App Store 上的 HealthMirror: Auto Sync](https://apps.apple.com/app/id6779814305)
 - **隐私政策：** [English](./PRIVACY.md) · [简体中文](./PRIVACY.zh.md)
@@ -83,7 +83,8 @@ claude mcp add healthmirror -- uv run --directory /你克隆仓库的绝对路�
 |---|---|
 | `ping` | 测连接通不通。 |
 | `get_sleep` | 睡眠片段（主睡眠 + 小睡）、各阶段时长、数据覆盖情况。 |
-| `get_metric` | 查某个数值指标（`heart_rate`、`hrv_sdnn`、`resting_heart_rate`、`active_energy`、`steps`、`weight`），支持聚合、可按天分桶、可按数据来源拆开看。 |
+| `list_metrics` | 列出这台 Mac 上实际有哪些数值指标，带单位和默认聚合方式。查 `get_metric` 之前先调它，不用猜。 |
+| `get_metric` | 查某个数值指标（`heart_rate`、`hrv_sdnn`、`steps`、`weight`、`vo2_max` 等等——以 `list_metrics` 报出来的为准），支持聚合、可按天分桶、可按数据来源拆开看。 |
 | `get_workouts` | 运动记录（多来源自动去重），外加按类型的汇总。 |
 | `get_daily_summary` | 一次性给出当天摘要：恢复评分、周期阶段、当天活动、昨晚睡眠。 |
 
